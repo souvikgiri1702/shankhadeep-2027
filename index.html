@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year, Shankhadeep</title>
+<meta name="claude:search" content="A spooky New Year 2027 slideshow for Shankhadeep with horror movies, a theatre plan, travel, outfits and food, with animations and fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%}
+body{margin:0;background:#160d22;color:#fff;font:500 18px/1.5 Fredoka,system-ui,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+section{display:none;box-sizing:border-box;min-height:100%;padding:24px 18px;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+section.on{display:flex}
+.on>*{animation:in .8s both}
+.on>:nth-child(2){animation-delay:.3s}.on>:nth-child(3){animation-delay:.6s}
+@keyframes in{from{opacity:0;transform:translateY(30px)}}
+h1{margin:0;font-size:2rem;line-height:1.25}
+p{margin:0}
+.rx{box-sizing:border-box;width:100%;max-width:520px;background:#fff;color:#27303f;border-radius:14px;border-top:10px solid #c92c5c;padding:22px;text-align:left}
+.rx h1{font-size:1.6rem;margin-bottom:10px}
+.on li{margin:8px 0;animation:in .6s both}
+li:nth-child(2){animation-delay:.5s!important}li:nth-child(3){animation-delay:1s!important}li:nth-child(4){animation-delay:1.5s!important}li:nth-child(5){animation-delay:2s!important}
+ul{padding-left:20px}
+button{font:700 20px Fredoka,system-ui,sans-serif;border:0;border-radius:99px;padding:.6em 1.4em;cursor:pointer;background:#c92c5c;color:#fff;touch-action:manipulation;max-width:92vw}
+.row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center}
+svg{width:100%;max-width:520px}
+polyline{fill:none;stroke:#5cf2a5;stroke-width:4;stroke-dasharray:700;animation:beat 2.4s linear infinite}
+@keyframes beat{from{stroke-dashoffset:700}to{stroke-dashoffset:-700}}
+.big{font-size:4.5rem;font-weight:700;color:#ffd36b;line-height:1}
+.on .pulse{animation:pulse 1.1s infinite}
+@keyframes pulse{15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}60%{transform:scale(1)}}
+.heart{font-size:5rem;line-height:1}
+@media(min-width:700px){body{font-size:22px}.big{font-size:7rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}canvas{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="on">
+<div class="heart pulse">👻</div>
+<h1>Shankhadeep… don’t look behind you</h1>
+<button class="n">Open if you dare</button>
+</section>
+<section>
+<p id="hi"></p>
+<div class="big pulse">2027</div>
+<h1>Happy New Year, Shankhadeep! 🎆</h1>
+<button class="n">See your file</button>
+</section>
+<section>
+<div class="rx"><h1>🕯️ Secret file</h1><ul><li><b>Name:</b> Shankhadeep Mallick</li><li><b>Night job:</b> horror movie partner till sunrise</li><li><b>Weakness:</b> new places and new dresses</li><li><b>Superpower:</b> trying any new dish</li></ul></div>
+<button class="n">Your 2027 forecast</button>
+</section>
+<section>
+<div class="rx"><h1>🔮 This year you will get</h1><ul><li>Scary movie nights with zero jump-scare tears (maybe)</li><li>Our next big plan: Avengers: Doomsday in a movie theatre 🍿</li><li>Trips to amazing new places 🧳</li><li>Fresh outfits that look great on you 👕</li><li>Delicious new dishes to taste 🍜</li></ul></div>
+<button class="n">One last scene…</button>
+</section>
+<section>
+<div class="heart pulse">🎬</div>
+<h1>Next big plan: Avengers: Doomsday at the theatre!</h1>
+<p>You bring the courage, I’ll bring the popcorn. Love you, little brother!</p>
+</section>
+<script>
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll('section')];
+const h=new Date().getHours();
+$('hi').textContent=h<4?'The very first hours of the year are yours ✨':h<12?'Good morning, and a fresh start ☀️':h<17?'Good afternoon 🌼':'Good evening 🌙';
+const c=$('c'),g=c.getContext('2d');let P=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+function boom(k){for(let j=0;j<k;j++)setTimeout(()=>{const x=c.width*(.15+Math.random()*.7),y=c.height*(.1+Math.random()*.45),col=`hsl(${Math.random()*360} 95% 65%)`;for(let i=0;i<50;i++){const a=i/50*6.283,v=1+Math.random()*3;P.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:70,col})}},j*350)}
+(function draw(){g.clearRect(0,0,c.width,c.height);P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.dx;p.y+=p.dy;p.dy+=.035;g.globalAlpha=p.l/70;g.fillStyle=p.col;g.fillRect(p.x,p.y,3,3)}requestAnimationFrame(draw)})();
+let s=0;
+document.querySelectorAll('.n').forEach(b=>b.onclick=()=>{S[s].classList.remove('on');S[++s].classList.add('on');scrollTo(0,0);if(s==1)boom(8);if(s==4)boom(3)});
+</script>
+</body>
+</html>
